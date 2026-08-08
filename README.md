@@ -1,12 +1,12 @@
 <div align="center">
   <h1>✨ Gemini Sidebar Assistant — Extensão Chrome Split-Screen</h1>
-  <p><b>Acesse o Google Gemini instantaneamente no painel lateral (Side Panel) do navegador sem interromper seu fluxo de trabalho.</b></p>
+  <p><b>Acesse a Inteligência Artificial do Google Gemini instantaneamente no painel lateral do navegador sem trocar de aba.</b></p>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/Chrome_Extension-Manifest_V3-4285F4?style=for-the-badge&logo=google-chrome" alt="Chrome Extension"/>
-    <img src="https://img.shields.io/badge/Google_Gemini-Web%2FAccess-8E75B2?style=for-the-badge&logo=google" alt="Google Gemini"/>
-    <img src="https://img.shields.io/badge/UX-Split--Screen-FF6C37?style=for-the-badge" alt="Split Screen"/>
-    <img src="https://img.shields.io/badge/Licença-Proprietária%20%2F%20Comercial-red?style=for-the-badge&logo=shield" alt="Licença"/>
+    <img src="https://img.shields.io/badge/Chrome_Extension-Manifest_V3-4285F4?style=for-the-badge&logo=google-chrome" alt="Manifest V3"/>
+    <img src="https://img.shields.io/badge/Google_Gemini-Web-8E75B2?style=for-the-badge&logo=google" alt="Gemini"/>
+    <img src="https://img.shields.io/badge/UI-Split--Screen-FF6C37?style=for-the-badge" alt="Split Screen"/>
+    <img src="https://img.shields.io/badge/Licença-Acadêmica%20%2F%20Comercial-red?style=for-the-badge&logo=shield" alt="Licença"/>
   </p>
 </div>
 
@@ -18,40 +18,58 @@
 
 ---
 
-## 📌 Visão Geral
+## 📌 Visão Geral do Projeto
 
-O **Gemini Sidebar Assistant** é uma extensão minimalista e de alta performance criada para solucionar um problema clássico de produtividade: ter que alternar constantemente entre abas enquanto estuda, programa ou redige documentos.
+O **Gemini Sidebar Assistant** é uma extensão focada em **produtividade sem interrupções**. Ela resolve a fadiga do *context switching* (alternância constante de abas), permitindo que estudantes, desenvolvedores e redatores consultem o Google Gemini em um painel lateral fixo (Split-Screen) enquanto continuam trabalhando na aba principal.
 
-Utilizando a API nativa de **Side Panel (Manifest V3)**, a extensão desacopla o Gemini e o fixa em uma barra lateral retrátil (Split-Screen), permitindo que você mantenha seu foco no conteúdo principal da tela.
-
----
-
-## 🌟 Principais Vantagens
-
-- ⚡ **Side Panel Nativo:** Não utiliza modais flutuantes incômodos nem popups que somem ao clicar fora. O painel permanece fixo na lateral.
-- 🎯 **Split-Screen Produtivo:** Converse com a IA, tire dúvidas, solicite resumos de artigos ou correções de código enquanto visualiza sua página de trabalho.
-- 🔒 **Zero Telemetria:** Código transparente, 100% focado em privacidade, sem rastreamento de dados de navegação.
+A extensão utiliza a moderna API de **Side Panel do Manifest V3** combinada com regras de manipulação declarativa de cabeçalhos HTTP (`declarativeNetRequest`), permitindo a incorporação fluida da interface web.
 
 ---
 
-## 📦 Como Instalar (Modo Desenvolvedor)
+## 🏗️ Arquitetura da Extensão
 
-1. Baixe ou clone o repositório:
+```mermaid
+graph TD
+    User["👤 Usuário"] -->|Clique no Ícone / Atalho| ExtensionIcon["🔘 Ícone da Extensão"]
+    ExtensionIcon -->|Dispara API chrome.sidePanel| SidePanel["📱 Side Panel Lateral"]
+    
+    subgraph "Service Worker & Headers Engine"
+        SidePanel -->|Requisita gemini.google.com| DNR["🛡️ DeclarativeNetRequest (rules.json)"]
+        DNR -->|Remove X-Frame-Options & CSP Restritivos| GeminiWeb["🌐 Interface Web do Google Gemini"]
+    end
+    
+    GeminiWeb -->|Renderiza em iframe seguro| SidePanel
+```
+
+---
+
+## 🌟 Principais Recursos
+
+- ⚡ **Side Panel Nativo:** Barra lateral fixa que não desaparece ao clicar fora (diferente de popups tradicionais).
+- 🔄 **Bypass Inteligente de Iframe:** Utiliza a API `declarativeNetRequest` do Chrome para ajustar cabeçalhos HTTP necessários para renderização limpa no painel.
+- 🎯 **Foco em Produtividade:** Estude documentos, analise códigos no GitHub ou redija e-mails com a IA ao seu lado em tempo real.
+- 🔒 **Privacidade Total:** Não coleta históricos, não insere rastreadores e não armazena dados de navegação do usuário.
+
+---
+
+## 📦 Como Instalar no Seu Navegador
+
+1. **Baixar o repositório:**
    ```bash
    git clone https://github.com/Eduardo00073/gemini-sidebar-assistant.git
    ```
-2. Abra seu navegador (Google Chrome, Edge ou Brave) e acesse: `chrome://extensions/`
-3. Habilite o **Modo do Desenvolvedor** (no canto superior direito).
-4. Clique em **Carregar sem compactação** (Load unpacked) e selecione a pasta da extensão.
-5. Pronto! Basta clicar no ícone da extensão ou abrir o painel lateral do Chrome para usar.
+2. Abra seu navegador (Chrome, Edge ou Brave) e acesse: `chrome://extensions/`
+3. Ative o **Modo do Desenvolvedor** no canto superior direito.
+4. Clique em **Carregar sem compactação** (Load unpacked) e escolha a pasta clonada.
+5. Abra o painel lateral do seu navegador e selecione a extensão!
 
 ---
 
-## 💼 Contato Comercial e Autor
+## 📄 Licenciamento e Contato
 
-- **Autor:** Eduardo Junior Alcântara da Silva
-- 💼 **LinkedIn:** [linkedin.com/in/edu7](https://www.linkedin.com/in/edu7/)
+- **Desenvolvedor:** Eduardo Junior Alcântara da Silva
 - 🌐 **Website:** [www.prof-eduardo.com](https://www.prof-eduardo.com/)
+- 💼 **LinkedIn:** [linkedin.com/in/edu7](https://www.linkedin.com/in/edu7/)
 
 ---
 
