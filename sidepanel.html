@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0f0f0f;
+      overflow: hidden;
+    }
+
+    /* ── Barra de topo ── */
+    .bar {
+      height: 44px;
+      background: #111827;
+      border-bottom: 1px solid rgba(137, 180, 250, 0.12);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .gemini-star {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+    }
+
+    .bar-title {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #89b4fa, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .spacer { flex: 1; }
+
+    .btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #6b7280;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #d1d5db;
+    }
+
+    /* ── iframe ── */
+    #gframe {
+      width: 100%;
+      height: calc(100% - 44px);
+      border: none;
+      display: block;
+    }
+
+    /* ── Tela de erro ── */
+    #error {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100% - 44px);
+      gap: 16px;
+      padding: 32px;
+      text-align: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #9ca3af;
+    }
+    #error svg { opacity: 0.4; }
+    #error p { font-size: 13px; line-height: 1.6; }
+    #error .retry {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #3b82f6, #7c3aed);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    #error .retry:hover { opacity: 0.88; }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <svg class="gemini-star" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4C24 4 26.5 16 36 24C26.5 32 24 44 24 44C24 44 21.5 32 12 24C21.5 16 24 4 24 4Z"
+        fill="url(#grad)" />
+      <defs>
+        <linearGradient id="grad" x1="12" y1="4" x2="36" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%"   stop-color="#89b4fa" />
+          <stop offset="50%"  stop-color="#a78bfa" />
+          <stop offset="100%" stop-color="#f472b6" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <span class="bar-title">Gemini</span>
+    <span class="spacer"></span>
+
+    <!-- Botão recarregar -->
+    <button class="btn" title="Recarregar" onclick="reload()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"/>
+        <path d="M3.51 15a9 9 0 1 0 .49-4"/>
+      </svg>
+    </button>
+
+    <!-- Botão abrir em aba completa -->
+    <button class="btn" title="Abrir em aba completa" onclick="openFull()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <iframe
+    id="gframe"
+    src="https://gemini.google.com/"
+    allow="microphone; camera; clipboard-read; clipboard-write"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation"
+  ></iframe>
+
+  <div id="error">
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4C24 4 26.5 16 36 24C26.5 32 24 44 24 44C24 44 21.5 32 12 24C21.5 16 24 4 24 4Z"
+        fill="#4b5563"/>
+    </svg>
+    <p>Não foi possível carregar o Gemini aqui.<br/>Clique para abrir em aba completa.</p>
+    <button class="retry" onclick="openFull()">Abrir Gemini</button>
+  </div>
+
+  <script>
+    const frame = document.getElementById('gframe');
+    const errorDiv = document.getElementById('error');
+
+    function reload() {
+      frame.src = 'https://gemini.google.com/';
+    }
+
+    function openFull() {
+      chrome.tabs.create({ url: 'https://gemini.google.com/' });
+    }
+
+    // Detecta se o iframe bloqueou o carregamento
+    frame.addEventListener('load', () => {
+      try {
+        // Tenta acessar o conteúdo — vai lançar erro se bloqueado
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        if (!doc || doc.URL === 'about:blank') throw new Error('blocked');
+        errorDiv.style.display = 'none';
+      } catch (_) {
+        // Bloqueado por política do site
+        frame.style.display = 'none';
+        errorDiv.style.display = 'flex';
+      }
+    });
+  </script>
+</body>
+</html>

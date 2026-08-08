@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini",
+  "description": "Abre o Gemini integrado ao navegador, lado a lado com a página",
+  "version": "3.0.0",
+  "action": {
+    "default_title": "Abrir Gemini"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "sidePanel",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://*.google.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "gemini_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
