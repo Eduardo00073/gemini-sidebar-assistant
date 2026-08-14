@@ -73,6 +73,22 @@ graph TD
 
 ---
 
+## ⭐ Gostou do projeto?
+
+Se esta extensão te ajudou ou despertou seu interesse, deixe uma **estrela** — isso ajuda outros desenvolvedores a encontrarem o repositório e me motiva a continuar evoluindo.
+
+### 🔗 Outros projetos relacionados
+
+🤖 [Nano Web Agent](https://github.com/Eduardo00073/nano-web-agent) — agente de IA autônomo para navegadores web.
+
+🐙 [Git Essentials](https://github.com/Eduardo00073/git-essentials) — guia completo de Git e GitHub, do básico ao avançado.
+
+### 🤝 Quer contribuir?
+
+Dê uma olhada no [CONTRIBUTING.md](CONTRIBUTING.md) e nas issues marcadas como `good first issue`. Toda contribuição é bem-vinda — desde relatar um bug até sugerir uma nova funcionalidade.
+
+---
+
 <div align="center">
   <p>© 2026 Eduardo Junior Alcântara da Silva. Todos os direitos reservados.</p>
 </div>
